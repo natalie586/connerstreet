@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Connor Street Residential Design Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+ :root {
+ --navy: #1a2744;
+ --navy-deep: #0f1a30;
+ --gold: #c9a84c;
+ --gold-light: #e8d5a3;
+ --cream: #f8f4ed;
+ --cream-dark: #ede8df;
+ --white: #ffffff;
+ --text-body: #3a3530;
+ --text-muted: #7a7268;
+ --green: #4a7c59;
+ }
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+ html { scroll-behavior: smooth; }
+ body { background: var(--cream); color: var(--text-body); font-family: 'Jost', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+ /* HERO */
+ .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: var(--navy-deep); }
+ .hero-bg { position: absolute; inset: 0; background: linear-gradient(160deg, #1a3a2a 0%, #0f1a30 50%, #1a1a2e 100%); }
+ .hero-texture { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 60% at 50% 10%, rgba(201,168,76,0.07) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 85% 80%, rgba(74,124,89,0.06) 0%, transparent 60%); }
+ .hero-img-wrap { position: absolute; inset: 0; overflow: hidden; }
+ .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; opacity: 0.38; filter: brightness(0.75) contrast(1.1) saturate(0.85); }
+ .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(15,26,48,0.2) 0%, rgba(15,26,48,0.15) 35%, rgba(15,26,48,0.82) 70%, rgba(15,26,48,1) 100%); }
+ .hero-content { position: relative; z-index: 2; padding: 60px 36px 68px; max-width: 760px; margin: 0 auto; width: 100%; }
+ .hero-eyebrow { font-size: 0.63rem; font-weight: 500; letter-spacing: 0.38em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards; }
+ .hero-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(3rem, 9vw, 5.8rem); color: var(--white); line-height: 1.0; letter-spacing: -0.01em; margin-bottom: 10px; opacity: 0; animation: fadeUp 0.8s ease 0.35s forwards; }
+ .hero-title em { font-style: italic; color: var(--gold-light); }
+ .hero-location { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 36px; opacity: 0; animation: fadeUp 0.8s ease 0.45s forwards; }
+ .hero-rule { width: 48px; height: 1px; background: var(--gold); margin-bottom: 28px; opacity: 0; animation: fadeUp 0.8s ease 0.55s forwards; }
+ .hero-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.1rem, 3vw, 1.45rem); color: rgba(255,255,255,0.68); max-width: 520px; line-height: 1.6; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.8s ease 0.65s forwards; }
+ .hero-meta { display: flex; gap: 36px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards; padding-top: 28px; border-top: 1px solid rgba(201,168,76,0.22); }
+ .hero-meta-label { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+ .hero-meta-value { font-family: 'Cormorant Garamond', serif; font-size: 0.98rem; color: rgba(255,255,255,0.78); }
+ @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+ /* NAV */
+ .nav-bar { background: var(--white); border-bottom: 1px solid var(--cream-dark); padding: 0 20px; position: sticky; top: 0; z-index: 100; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+ .nav-bar::-webkit-scrollbar { display: none; }
+ .nav-inner { display: inline-flex; }
+ .nav-link { display: inline-block; padding: 13px 14px; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+ .nav-link:hover { color: var(--navy); border-bottom-color: var(--gold); }
+
+ /* SHARED */
+ .section-wrap { padding: 72px 24px; }
+ .section-inner { max-width: 760px; margin: 0 auto; }
+ .section-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+ .section-title { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--navy); line-height: 1.15; margin-bottom: 24px; }
+ .section-title em { font-style: italic; }
+ .section-body { font-size: 0.91rem; line-height: 1.9; color: var(--text-body); font-weight: 300; margin-bottom: 16px; }
+
+ /* INTRO */
+ .intro-pull { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.15rem, 3vw, 1.65rem); font-weight: 300; font-style: italic; color: var(--navy); line-height: 1.55; border-left: 3px solid var(--gold); padding-left: 28px; margin-bottom: 28px; }
+
+ /* PILLARS */
+ .pillars-bg { background: var(--navy-deep); padding: 72px 24px; }
+ .pillars-bg .section-label { color: var(--gold); }
+ .pillars-bg .section-title { color: var(--white); }
+ .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.14); margin-top: 40px; }
+ .pillar { background: var(--navy-deep); padding: 34px 26px; position: relative; }
+ .pillar::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
+ .pillar-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: rgba(201,168,76,0.14); line-height: 1; margin-bottom: 10px; }
+ .pillar-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--gold-light); margin-bottom: 10px; }
+ .pillar-body { font-size: 0.78rem; line-height: 1.75; color: rgba(255,255,255,0.45); }
+
+ /* WALKTHROUGH HEADER */
+ .wt-header { background: var(--cream); padding: 72px 24px 0; }
+ .wt-header-inner { max-width: 760px; margin: 0 auto; padding-bottom: 48px; border-bottom: 1px solid var(--cream-dark); }
+
+ /* ROOM BLOCKS */
+ .room-section { padding: 0 24px 64px; }
+ .room-block { max-width: 760px; margin: 48px auto 0; }
+ .room-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--cream-dark); }
+ .room-number { font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 300; color: var(--cream-dark); line-height: 1; flex-shrink: 0; }
+ .room-label { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--green); margin-bottom: 4px; }
+ .room-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.45rem, 4vw, 2rem); color: var(--navy); font-weight: 400; line-height: 1.15; }
+ .room-title em { font-style: italic; }
+ .room-intro { font-size: 0.86rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 22px; font-style: italic; padding-left: 18px; border-left: 2px solid var(--cream-dark); }
+
+ /* FEATURE CARDS */
+ .feature-card { background: var(--white); border: 1px solid var(--cream-dark); padding: 22px 22px 18px 26px; margin-bottom: 10px; position: relative; transition: border-color 0.25s, box-shadow 0.25s; }
+ .feature-card:hover { border-color: rgba(201,168,76,0.32); box-shadow: 0 4px 18px rgba(26,39,68,0.05); }
+ .feature-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gold); }
+ .feature-principle { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+ .feature-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--navy); margin-bottom: 9px; font-weight: 500; }
+ .feature-desc { font-size: 0.85rem; line-height: 1.82; color: var(--text-body); margin-bottom: 9px; }
+ .feature-impact { font-size: 0.79rem; color: var(--text-muted); line-height: 1.7; padding-top: 9px; border-top: 1px solid var(--cream-dark); font-style: italic; }
+
+ /* SOCIAL */
+ .social-bg { background: var(--cream-dark); padding: 72px 24px; }
+ .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 36px; }
+ @media (max-width: 500px) { .social-grid { grid-template-columns: 1fr; } }
+ .social-card { background: var(--white); border: 1px solid var(--cream-dark); padding: 26px 22px; position: relative; }
+ .social-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--green); }
+ .social-icon { font-size: 1.35rem; margin-bottom: 9px; }
+ .social-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; color: var(--navy); margin-bottom: 7px; }
+ .social-card-body { font-size: 0.8rem; line-height: 1.75; color: var(--text-muted); }
+
+ /* ADA */
+ .ada-bg { background: var(--navy); padding: 72px 24px; }
+ .ada-bg .section-label { color: var(--gold); }
+ .ada-bg .section-title { color: var(--white); }
+ .ada-bg .section-body { color: rgba(255,255,255,0.52); }
+ .ada-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 36px; }
+ .ada-card { border: 1px solid rgba(201,168,76,0.18); padding: 22px 18px; background: rgba(255,255,255,0.025); position: relative; }
+ .ada-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
+ .ada-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.08rem; color: var(--gold-light); margin-bottom: 7px; }
+ .ada-card-body { font-size: 0.77rem; line-height: 1.7; color: rgba(255,255,255,0.42); }
+
+ /* STAGING */
+ .staging-bg { background: var(--navy-deep); padding: 72px 24px; }
+ .staging-bg .section-label { color: var(--gold); }
+ .staging-bg .section-title { color: var(--white); }
+ .staging-bg .section-body { color: rgba(255,255,255,0.52); }
+ .staging-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 1px; background: rgba(201,168,76,0.13); border: 1px solid rgba(201,168,76,0.13); margin-top: 36px; }
+ .staging-card { background: var(--navy-deep); padding: 28px 18px; text-align: center; }
+ .staging-icon { font-size: 1.35rem; margin-bottom: 9px; }
+ .staging-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold-light); margin-bottom: 6px; }
+ .staging-card-body { font-size: 0.75rem; color: rgba(255,255,255,0.38); line-height: 1.65; }
+
+ /* PARTNERS */
+ .partners-wrap { background: var(--white); padding: 44px 24px; text-align: center; border-top: 1px solid var(--cream-dark); border-bottom: 1px solid var(--cream-dark); }
+ .partners-label { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 26px; }
+ .partners-row { display: flex; gap: 36px; flex-wrap: wrap; justify-content: center; align-items: center; }
+ .partner-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--navy); opacity: 0.62; }
+ .partner-div { width: 1px; height: 20px; background: var(--cream-dark); }
+
+ /* CREDITS */
+ .credits-wrap { background: var(--cream); padding: 56px 24px; border-top: 1px solid var(--cream-dark); }
+ .credits-inner { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 32px; align-items: start; }
+ .credit-role { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+ .credit-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--navy); }
+
+ /* FOOTER */
+ footer { background: var(--navy-deep); padding: 52px 24px; text-align: center; }
+ .footer-org { font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; color: var(--gold-light); margin-bottom: 4px; }
+ .footer-sub { font-size: 0.63rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.26); margin-bottom: 18px; }
+ .footer-address { font-size: 0.78rem; color: rgba(255,255,255,0.36); line-height: 1.9; }
+ .footer-rule { width: 36px; height: 1px; background: var(--gold); margin: 22px auto; opacity: 0.32; }
+ .footer-copy { font-size: 0.66rem; color: rgba(255,255,255,0.17); letter-spacing: 0.08em; }
+
+ .gold-rule { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); opacity: 0.48; }
+
+ @media (max-width: 480px) {
+ .hero-content { padding: 48px 20px 52px; }
+ .hero-meta { gap: 22px; }
+ .section-wrap { padding: 56px 20px; }
+ .nav-link { padding: 11px 11px; font-size: 0.57rem; }
+ }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+ <div class="hero-bg"></div>
+ <div class="hero-texture"></div>
+ <div class="hero-img-wrap">
+ <!-- Marketing photo from Columbus open house campaign -->
+ <img src="https://mcusercontent.com/connor-street.jpg" alt="Connor Street Residential"
+ onerror="this.parentElement.style.display='none'" />
+ </div>
+ <div class="hero-overlay"></div>
+ <div class="hero-content">
+ <p class="hero-eyebrow">Columbus Community Center Presents</p>
+ <h1 class="hero-title">Connor Street<br><em>Residential</em></h1>
+ <p class="hero-location">3087 S. Connor Street in Millcreek, Utah 84109</p>
+ <div class="hero-rule"></div>
+ <p class="hero-tagline">"Every design choice was made with intention so that every resident can live with independence, dignity, and ease."</p>
+ <div class="hero-meta">
+ <div><div class="hero-meta-label">Open House</div><div class="hero-meta-value">April 9, 2026</div></div>
+ <div><div class="hero-meta-label">Time</div><div class="hero-meta-value">4:00 to 6:00 PM</div></div>
+ <div><div class="hero-meta-label">Design Approach</div><div class="hero-meta-value">Neuro-Inclusive</div></div>
+ <div><div class="hero-meta-label">Serving Since</div><div class="hero-meta-value">1968</div></div>
+ </div>
+ </div>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="nav-bar">
+ <div class="nav-inner">
+ <a class="nav-link" href="#about">About</a>
+ <a class="nav-link" href="#pillars">Philosophy</a>
+ <a class="nav-link" href="#living">Living Room</a>
+ <a class="nav-link" href="#kitchen">Kitchen</a>
+ <a class="nav-link" href="#bedroom">Bedrooms</a>
+ <a class="nav-link" href="#bathroom">Bathroom</a>
+ <a class="nav-link" href="#laundry">Laundry</a>
+ <a class="nav-link" href="#social">Community</a>
+ <a class="nav-link" href="#ada">ADA</a>
+ <a class="nav-link" href="#staging">Staging</a>
+ </div>
+</nav>
+
+<!-- ABOUT -->
+<div id="about" class="section-wrap" style="background:var(--white);">
+ <div class="section-inner">
+ <div class="section-label">About This Project</div>
+ <h2 class="section-title">A Home Designed<br><em>Around the Person</em></h2>
+ <p class="intro-pull">"Connor Street Residential was thoughtfully designed using neuro-inclusive principles that support independence, safety, and dignity for adults with developmental and cognitive disabilities."</p>
+ <p class="section-body">This guide walks you through each space in the home and the intentional thinking behind every design decision. From the color of each front door to the placement of a stove control, each choice was made to serve the person who lives here.</p>
+ <p class="section-body">As you walk through today, use this guide to understand not just what you're seeing but <em>why</em> it was designed this way, and what it means for the adults with developmental and cognitive disabilities who will call this home.</p>
+ </div>
+</div>
+
+<div class="gold-rule"></div>
+
+<!-- PILLARS -->
+<div id="pillars" class="pillars-bg">
+ <div class="section-inner">
+ <div class="section-label">Guiding Principles</div>
+ <h2 class="section-title" style="color:var(--white);">Three Pillars of<br><em>Neuro-Inclusive Design</em></h2>
+ <div class="pillars-grid">
+ <div class="pillar">
+ <div class="pillar-num">01</div>
+ <div class="pillar-title">Independence</div>
+ <p class="pillar-body">Residents are empowered to engage in daily activities such as cooking, bathing, and laundry with confidence. The environment is designed to work alongside the support they receive.</p>
+ </div>
+ <div class="pillar">
+ <div class="pillar-num">02</div>
+ <div class="pillar-title">Sensory Regulation</div>
+ <p class="pillar-body">Calm colors, controlled lighting, and uncluttered spaces minimize overstimulation and create an environment where residents can self-regulate naturally.</p>
+ </div>
+ <div class="pillar">
+ <div class="pillar-num">03</div>
+ <div class="pillar-title">Dignity Through Accessibility</div>
+ <p class="pillar-body">Accessibility features are woven seamlessly into the design so the home feels warm, welcoming, and empowering in every detail.</p>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="gold-rule"></div>
+
+<!-- WALKTHROUGH HEADER -->
+<div class="wt-header">
+ <div class="wt-header-inner">
+ <div class="section-label">Room-by-Room Walkthrough</div>
+ <h2 class="section-title">The Space,<br><em>As You Experience It</em></h2>
+ <p class="section-body">Follow along in order as you move through the home, or use the navigation above to jump to any room. Each section explains what you're seeing and the neuro-inclusive principle that guided each decision.</p>
+ </div>
+</div>
+
+<!-- ROOM 01: EXTERIOR -->
+<div class="room-section" style="background:var(--cream);padding-top:48px;">
+ <div class="room-block">
+ <div class="room-header">
+ <div class="room-number">01</div>
+ <div>
+ <div class="room-label">Exterior</div>
+ <div class="room-title">Entry &amp; <em>Arrival</em></div>
+ </div>
+ </div>
+ <p class="room-intro">The experience of coming home begins before the front door. Every detail of the exterior was designed to make arrival intuitive, safe, and empowering.</p>
+ <div class="feature-card">
+ <div class="feature-principle">Visual Wayfinding</div>
+ <div class="feature-name">Color-Coded Unit Entrances</div>
+ <p class="feature-desc">Each apartment entry door is a distinct color. Many adults with developmental or cognitive disabilities navigate spaces more naturally through visual association than written information. A resident's door color becomes their personal landmark, a familiar and comforting signal that they are home.</p>
+ <p class="feature-impact">Residents identify their home confidently through color recognition, creating a calming and familiar sense of arrival each and every time.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-principle">Physical Accessibility Supports Psychological Independence</div>
+ <div class="feature-name">Step-Free Entry &amp; Gradual Pathways</div>
+ <p class="feature-desc">Smooth, continuous ramps replace stairs throughout the building entry. For residents using wheelchairs, walkers, or mobility supports, a barrier-free entrance means independence from the very first moment of arrival.</p>
+ <p class="feature-impact">The building is built to work for every resident today and as their needs evolve over time.</p>
+ </div>
+ </div>
+</div>
+
+<!-- ROOM 02: LIVING ROOM -->
+<div id="living" class="room-section" style="background:var(--white);">
+ <div class="room-block">
+ <div class="room-header">
+ <div class="room-number">02</div>
+ <div>
+ <div class="room-label">First Stop</div>
+ <div class="room-title">The Living <em>Room</em></div>
+ </div>
+ </div>
+ <p class="room-intro">The living room is the heart of the home, a place to relax, connect, and simply be. Every choice here supports individual comfort and the natural rhythms of shared living.</p>
+ <div class="feature-card">
+ <div class="feature-principle">Predictable Environments Support Emotional Regulation</div>
+ <div class="feature-name">Open, Uncluttered Layout</div>
+ <p class="feature-desc">Simple, open living spaces with clear sightlines and easy circulation. Complex layouts and crowded environments increase cognitive load and stress. An open layout makes the home feel understandable, navigable, and safe for everyone in it.</p>
+ <p class="feature-impact">Residents move through and inhabit their home confidently, free from sensory or cognitive overwhelm.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-principle">Sensory Regulation Through Environmental Calm</div>
+ <div class="feature-name">Calm, Neutral Color Palette</div>
+ <p class="feature-desc">Natural wood tones, warm neutrals, and soft whites throughout. Bright colors, high contrast, and busy patterns are known to trigger sensory overload in many neurodivergent individuals. This palette creates a stable, soothing baseline the resident sets the energy of the room, not the other way around.</p>
+ <p class="feature-impact">The home becomes a predictable, calming environment that supports emotional regulation at its most fundamental level.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-principle">Control Over Sensory Input</div>
+ <div class="feature-name">Layered Lighting with Dimming Options</div>
+ <p class="feature-desc">Recessed lighting throughout with fully adjustable brightness. Bright for activity, soft for relaxing, dim for evening wind-down. Harsh lighting is a known stressor for neurodivergent individuals. Giving residents control over their lighting is giving them control over their sensory environment.</p>
+ <p class="feature-impact">Residents have the power to actively shape their own sensory experience throughout the day.</p>
+ </div>
+ </div>
+</div>
+
+<!-- ROOM 03: KITCHEN -->
+<div id="kitchen" class="room-section" style="background:var(--cream);">
+ <div class="room-block">
+ <div class="room-header">
+ <div class="room-number">03</div>
+ <div>
+ <div class="room-label">Daily Living Skills</div>
+ <div class="room-title">The <em>Kitchen</em></div>
+ </div>
+ </div>
+ <p class="room-intro">The kitchen is where confidence is built one meal at a time. Every feature was chosen to make cooking accessible, safe, and achievable for every resident.</p>
+ <div class="feature-card">
+ <div class="feature-principle">Accessible Environments Promote Skill Building</div>
+ <div class="feature-name">Deep Lower Pull-Out Drawers</div>
+ <p class="feature-desc">Pull-out drawers replace traditional base cabinets throughout. Contents come forward and into full view, eliminating the need to bend, reach, or search in dark spaces. Better reach, better visibility, better organization residents can fully manage their own kitchen.</p>
+ <p class="feature-impact">Residents retrieve cookware and utensils on their own, building daily living confidence and practical kitchen skills over time.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-principle">Independence Balanced With Safety</div>
+ <div class="feature-name">Elevated Upper Cabinets</div>
+ <p class="feature-desc">Extra-high upper cabinets above standard reach give support staff a designated, organized place to store cleaning products, sharp tools, and medications, while residents maintain full, easy access to their everyday kitchen items. Safety and accessibility work together by design.</p>
+ <p class="feature-impact">Residents and support staff each have what they need, with the design thoughtfully accommodating both.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-principle">Passive Safety Design</div>
+ <div class="feature-name">Rear-Mounted Stove Controls</div>
+ <p class="feature-desc">Stove controls are located on the back panel rather than the front. Front-mounted controls can be accidentally bumped or turned on. Rear placement eliminates accidental activation without removing the resident's ability to cook for themselves.</p>
+ <p class="feature-impact">The kitchen becomes inherently safer by design, while residents retain full confidence and comfort in their own space.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-principle">Spatial Clarity Reduces Cognitive Load</div>
+ <div class="feature-name">Open Kitchen Layout</div>
+ <p class="feature-desc">Wide pathways and open circulation throughout. Clear movement paths reduce confusion about how to navigate the space, and comfortably accommodate wheelchair mobility and staff assistance when needed.</p>
+ <p class="feature-impact">Residents experience the kitchen as organized, easy to navigate, and genuinely their own.</p>
+ </div>
+ </div>
+</div>
+
+<!-- ROOM 04: BEDROOMS -->
+<div id="bedroom" class="room-section" style="background:var(--white);">
+ <div class="room-block">
+ <div class="room-header">
+ <div class="room-number">04</div>
+ <div>
+ <div class="room-label">Personal Space</div>
+ <div class="room-title">Private <em>Bedrooms</em></div>
+ </div>
+ </div>
+ <p class="room-intro">Each resident has their own fully private bedroom, a space that belongs entirely to them and serves as a true sanctuary for rest, regulation, and personal expression.</p>
+ <div class="feature-card">
+ <div class="feature-principle">Personal Regulation Spaces</div>
+ <div class="feature-name">Private Bedrooms with Natural Light</div>
+ <p class="feature-desc">Each bedroom features large windows and simple, calm finishes. Natural light supports circadian rhythms, sleep quality, and mood regulation all of which are especially important for neurodivergent individuals. Every resident deserves a space to fully decompress, recharge, and feel at home on their own terms.</p>
+ <p class="feature-impact">Each bedroom becomes a true personal retreat where residents can restore emotionally and rest fully.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-principle">Dignity Through Private Space</div>
+ <div class="feature-name">Individual Private Bathrooms</div>
+ <p class="feature-desc">Each resident has their own private bathroom completely separate from their roommate's. This preserves personal hygiene routines, sensory preferences, and the fundamental dignity of private personal care. Residents never have to coordinate, wait, or compromise on one of the most personal parts of their day.</p>
+ <p class="feature-impact">Residents maintain complete autonomy over one of the most intimate parts of their daily routine.</p>
+ </div>
+ </div>
+</div>
+
+<!-- ROOM 05: BATHROOM -->
+<div id="bathroom" class="room-section" style="background:var(--cream);">
+ <div class="room-block">
+ <div class="room-header">
+ <div class="room-number">05</div>
+ <div>
+ <div class="room-label">Personal Care</div>
+ <div class="room-title">The <em>Bathroom</em></div>
+ </div>
+ </div>
+ <p class="room-intro">Bathing and personal care are among the most intimate daily activities. Every feature here prioritizes safety, accessibility, and the preservation of resident dignity.</p>
+ <div class="feature-card">
+ <div class="feature-principle">Dignified Personal Care</div>
+ <div class="feature-name">Roll-In Accessible Shower</div>
+ <p class="feature-desc">A curbless, walk-in shower accommodates wheelchair access, shower chairs, and safe transfers. Traditional tubs and raised thresholds present genuine safety risks for individuals with mobility challenges. This design removes those barriers while keeping the space warm, beautiful, and genuinely home-like.</p>
+ <p class="feature-impact">Residents are able to bathe more independently and safely, with their dignity fully intact.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-principle">Environmental Supports Reduce Fall Risk</div>
+ <div class="feature-name">Strategically Placed Grab Bars</div>
+ <p class="feature-desc">Grab bars within the shower provide physical stability during movement and transitions placed at precisely the right positions to support entry, movement, and exit so that independence is maintained while fall risk is significantly reduced.</p>
+ <p class="feature-impact">Residents can move safely and comfortably through their bathroom, with the environment providing support at every step.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-principle">Universal Design Supports Everyone</div>
+ <div class="feature-name">Open Bathroom Layout</div>
+ <p class="feature-desc">Wide floor space around the toilet and shower accommodates mobility devices and allows for supported assistance when needed, all while keeping the space feeling warm, open, and welcoming.</p>
+ <p class="feature-impact">Residents move and transfer safely at every step, with their dignity honored throughout.</p>
+ </div>
+ </div>
+</div>
+
+<!-- ROOM 06: LAUNDRY -->
+<div id="laundry" class="room-section" style="background:var(--white);">
+ <div class="room-block">
+ <div class="room-header">
+ <div class="room-number">06</div>
+ <div>
+ <div class="room-label">Life Skills</div>
+ <div class="room-title">In-Unit <em>Laundry</em></div>
+ </div>
+ </div>
+ <p class="room-intro">Laundry is one of the most important daily living skills. Having it in the unit, private, accessible, and always available, makes a meaningful difference in daily life.</p>
+ <div class="feature-card">
+ <div class="feature-principle">Independent Living Skills</div>
+ <div class="feature-name">In-Unit Washer &amp; Dryer</div>
+ <p class="feature-desc">Each apartment includes its own washer and dryer. Shared laundry facilities can be overwhelming sensory, logistically, and socially. In-unit laundry allows residents to practice and maintain this essential life skill in the privacy and comfort of their own home, on their own schedule, in a space that is familiar and fully their own.</p>
+ <p class="feature-impact">Residents participate in an everyday routine that reinforces their independence and builds genuine self-confidence at home.</p>
+ </div>
+ </div>
+</div>
+
+<div class="gold-rule"></div>
+
+<!-- COMMUNITY & SOCIALIZATION -->
+<div id="social" class="social-bg">
+ <div class="section-inner">
+ <div class="section-label">Community &amp; Connection</div>
+ <h2 class="section-title">Designed for the Individual.<br><em>Built for Community.</em></h2>
+ <p class="section-body">Connor Street Residential is not just a collection of individual apartments it is a thoughtfully designed community. Each resident has their own fully private bedroom and private bathroom, ensuring complete personal autonomy and dignity. At the same time, the shared living spaces were intentionally designed to support meaningful connection with roommates.</p>
+ <p class="section-body">Living alongside a peer, when supported by a thoughtful and well-designed environment, has been shown to positively impact wellbeing, social connection, and overall quality of life. The design at Connor Street makes that connection natural and comfortable, without ever sacrificing personal space or private routine.</p>
+ <div class="social-grid">
+ <div class="social-card">
+ <div class="social-icon">🏠</div>
+ <div class="social-card-title">Private Sanctuary</div>
+ <p class="social-card-body">Every resident has their own private bedroom and bathroom, a space that is entirely their own to rest, recharge, and feel completely at home.</p>
+ </div>
+ <div class="social-card">
+ <div class="social-icon">🤝</div>
+ <div class="social-card-title">Shared Living Spaces</div>
+ <p class="social-card-body">Shared kitchens and living areas are open, calm, and easy to move through together, making everyday moments of connection feel natural.</p>
+ </div>
+ <div class="social-card">
+ <div class="social-icon">💬</div>
+ <div class="social-card-title">Roommate Connection</div>
+ <p class="social-card-body">Living alongside a peer builds social connection, reduces isolation, and creates a genuine sense of belonging, one of the most meaningful aspects of a well-lived life.</p>
+ </div>
+ <div class="social-card">
+ <div class="social-icon">⚖️</div>
+ <div class="social-card-title">Balance by Design</div>
+ <p class="social-card-body">The layout provides clear personal boundaries while encouraging natural interaction the right balance of independence and community, thoughtfully designed in from the very beginning.</p>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="gold-rule"></div>
+
+<!-- ADA -->
+<div id="ada" class="ada-bg">
+ <div class="section-inner">
+ <div class="section-label">Accessibility Standards</div>
+ <h2 class="section-title" style="color:var(--white);">ADA Compliant<br><em>Throughout</em></h2>
+ <p class="section-body">Connor Street Residential was designed to meet and exceed ADA (Americans with Disabilities Act) accessibility standards. Accessibility here is not an afterthought it is woven into every space, ensuring the building works for every resident today and as needs change over time.</p>
+ <div class="ada-grid">
+ <div class="ada-card">
+ <div class="ada-card-title">Step-Free Access</div>
+ <p class="ada-card-body">Continuous accessible pathways and gradual ramps throughout with no stairs and no barriers to entry or movement anywhere in the building.</p>
+ </div>
+ <div class="ada-card">
+ <div class="ada-card-title">Roll-In Showers</div>
+ <p class="ada-card-body">Curbless shower design fully accommodates wheelchair access, shower chairs, and safe assisted transfers in every unit.</p>
+ </div>
+ <div class="ada-card">
+ <div class="ada-card-title">Grab Bars &amp; Safety Features</div>
+ <p class="ada-card-body">Strategically positioned grab bars in all bathrooms meet ADA placement standards for safety and physical support.</p>
+ </div>
+ <div class="ada-card">
+ <div class="ada-card-title">Wide Doorways &amp; Hallways</div>
+ <p class="ada-card-body">All doorways and circulation paths meet ADA width requirements for wheelchair and mobility device access throughout.</p>
+ </div>
+ <div class="ada-card">
+ <div class="ada-card-title">Accessible Kitchen Design</div>
+ <p class="ada-card-body">Pull-out drawers, open layouts, and thoughtful counter heights support residents across a full range of mobility and reach.</p>
+ </div>
+ <div class="ada-card">
+ <div class="ada-card-title">Accessible Entry &amp; Parking</div>
+ <p class="ada-card-body">Accessible parking and entry pathways ensure all residents and visitors can arrive and depart independently and safely.</p>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="gold-rule"></div>
+
+<!-- STAGING -->
+<div id="staging" class="staging-bg">
+ <div class="section-inner">
+ <div class="section-label">About the Staging</div>
+ <h2 class="section-title">Furniture &amp; Furnishings<br><em>With Purpose</em></h2>
+ <p class="section-body">Every piece of furniture in Connor Street Residential was chosen with the same intentionality as the architecture itself. This is not decorative staging it is functional, sensory-informed, and purposeful. Each item was selected to support one or more core needs of the residents who will live here.</p>
+ <p class="section-body">The goal: a home that feels warm, beautiful, and genuinely livable while quietly doing the therapeutic and functional work of supporting daily independence.</p>
+<p class="section-body">There is also something deeper at work here. Neuro-inclusive housing is sometimes designed purely for function, and function matters deeply. But at Connor Street, we made a deliberate choice to go further. The staging reflects a belief that the residents who live here deserve a home they feel genuinely proud of. Colors that are beautiful and intentional. Furniture that is considered and refined. Spaces that feel elevated, because the people living in them are elevated. When a resident walks through their front door and feels that sense of pride in their space, that is not a small thing. That is dignity made visible.</p>
+ <div class="staging-grid">
+ <div class="staging-card">
+ <div class="staging-icon">🧠</div>
+ <div class="staging-card-title">Sensory Needs</div>
+ <p class="staging-card-body">Textures, weights, and materials chosen to support sensory regulation, comfort, and nervous system calm.</p>
+ </div>
+ <div class="staging-card">
+ <div class="staging-icon">🤸</div>
+ <div class="staging-card-title">Gross Motor Support</div>
+ <p class="staging-card-body">Furniture that encourages movement, physical engagement, and gross motor skill development in everyday life.</p>
+ </div>
+ <div class="staging-card">
+ <div class="staging-icon">🌿</div>
+ <div class="staging-card-title">Relaxation &amp; Regulation</div>
+ <p class="staging-card-body">Calming pieces and spaces designed to support emotional downregulation, rest, and nervous system recovery.</p>
+ </div>
+ <div class="staging-card">
+ <div class="staging-icon">🏠</div>
+ <div class="staging-card-title">Daily Independence</div>
+ <p class="staging-card-body">Items selected to support independent daily routines, life skills practice, and functional living at home.</p>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="gold-rule"></div>
+
+<!-- PARTNERS -->
+<div class="partners-wrap">
+ <div class="partners-label">Project Partners</div>
+ <div class="partners-row">
+ <span class="partner-name">Columbus Community Center</span>
+ <div class="partner-div"></div>
+ <span class="partner-name">Living Home Construction</span>
+ <div class="partner-div"></div>
+ <span class="partner-name">AMD Architecture</span>
+ </div>
+</div>
+
+<!-- CREDITS -->
+<div class="credits-wrap">
+ <div class="credits-inner">
+ <div>
+ <div class="section-label" style="margin-bottom:18px;">The Team Behind This Space</div>
+ </div>
+ <div>
+ <div class="credit-role">Autism-Friendly Housing Specialist</div>
+ <div class="credit-name">Natalie Castro</div>
+ </div>
+ <div>
+ <div class="credit-role">Staging</div>
+ <div class="credit-name">Jaime Miner</div>
+ </div>
+ </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+ <div class="footer-org">Columbus Community Center</div>
+ <div class="footer-sub">Serving Individuals with Disabilities Since 1968</div>
+ <div class="footer-address">3087 S. Connor Street<br>Millcreek, Utah 84109</div>
+ <div class="footer-rule"></div>
+ <div class="footer-copy">© 2026 Columbus Community Center. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
